@@ -116,6 +116,8 @@ Os estilos Tailwind do Drawer vêm injetados com o bundle `/ui` — não precisa
 | `removeNonDigits`    | Remove todos os dígitos                          |
 | `removeTextOnly`     | Mantém apenas letras                             |
 | `formatElapsedSince` | Formata tempo decorrido como `d HH:MM:SS`        |
+| `formatDateBr`       | Formata data como `DD/MM/YYYY`                   |
+| `formatDateTimeBr`   | Formata data/hora como `DD/MM/YYYY HH:MM:SS`     |
 
 ## Hooks
 
@@ -303,6 +305,13 @@ formatElapsedSince(
   Date.parse("2026-08-06T11:01:05.000Z"),
 );
 // "0 01:01:05"
+```
+
+### formatDateBr / formatDateTimeBr
+
+```tsx
+formatDateBr("2026-09-10T15:30:45"); // "10/09/2026"
+formatDateTimeBr("2026-09-10T15:30:45"); // "10/09/2026 15:30:45"
 ```
 
 ### useNow

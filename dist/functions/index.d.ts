@@ -147,4 +147,36 @@ declare function removeTextOnly(value?: string): string;
  */
 declare function formatElapsedSince(isoDate: string, now?: number): string;
 
-export { type SetImmerFieldExampleState, type SetImmerFieldParams, cn, formatCpfCnpj, formatElapsedSince, formatItem150, formatItem170, formatPhoneBr, formatPriceBrl, nvl, removeDigits, removeNonDigits, removeTextOnly, setImmerField, shortName };
+/**
+ * Entrada aceita por {@link formatDateBr} e {@link formatDateTimeBr}:
+ * ISO string, timestamp, `Date` ou valor vazio.
+ */
+type FormatDateBrRequest = string | number | Date | null | undefined;
+
+/**
+ * Formata data no padrão brasileiro `DD/MM/YYYY` (via Day.js).
+ * @param value - `Date`, ISO string, timestamp ou `null`/`undefined`
+ * @returns Data formatada ou string vazia se ausente/inválida
+ * @example
+ * formatDateBr("2026-09-10T15:30:45") // "10/09/2026"
+ * formatDateBr(new Date(2026, 8, 10)) // "10/09/2026"
+ */
+declare function formatDateBr(value?: FormatDateBrRequest): string;
+
+/**
+ * Entrada aceita por {@link formatDateTimeBr}
+ * (mesmo contrato de {@link FormatDateBrRequest}).
+ */
+type FormatDateTimeBrRequest = FormatDateBrRequest;
+
+/**
+ * Formata data e hora no padrão brasileiro `DD/MM/YYYY HH:MM:SS` (via Day.js).
+ * @param value - `Date`, ISO string, timestamp ou `null`/`undefined`
+ * @returns Data/hora formatada ou string vazia se ausente/inválida
+ * @example
+ * formatDateTimeBr("2026-09-10T15:30:45") // "10/09/2026 15:30:45"
+ * formatDateTimeBr(new Date(2026, 8, 10, 15, 30, 45)) // "10/09/2026 15:30:45"
+ */
+declare function formatDateTimeBr(value?: FormatDateTimeBrRequest): string;
+
+export { type FormatDateBrRequest, type FormatDateTimeBrRequest, type SetImmerFieldExampleState, type SetImmerFieldParams, cn, formatCpfCnpj, formatDateBr, formatDateTimeBr, formatElapsedSince, formatItem150, formatItem170, formatPhoneBr, formatPriceBrl, nvl, removeDigits, removeNonDigits, removeTextOnly, setImmerField, shortName };

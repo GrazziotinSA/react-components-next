@@ -1,5 +1,6 @@
 import { twMerge } from 'tailwind-merge';
 import { clsx } from 'clsx';
+import dayjs from 'dayjs';
 
 // src/functions/cn/cn.ts
 function cn(...values) {
@@ -120,7 +121,25 @@ function formatElapsedSince(isoDate, now = Date.now()) {
   const seconds = totalSeconds % 60;
   return `${days} ${padTime(hours)}:${padTime(minutes)}:${padTime(seconds)}`;
 }
+function toValidDayjs(value) {
+  if (value === void 0 || value === null || value === "") return null;
+  const parsed = dayjs(value);
+  if (!parsed.isValid()) return null;
+  return parsed;
+}
+function formatDateBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY");
+}
 
-export { cn, formatCpfCnpj, formatElapsedSince, formatItem150, formatItem170, formatPhoneBr, formatPriceBrl, nvl, removeDigits, removeNonDigits, removeTextOnly, setImmerField, shortName };
-//# sourceMappingURL=chunk-N2ZRDZYM.mjs.map
-//# sourceMappingURL=chunk-N2ZRDZYM.mjs.map
+// src/functions/format-date-time-br/format-date-time-br.ts
+function formatDateTimeBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY HH:mm:ss");
+}
+
+export { cn, formatCpfCnpj, formatDateBr, formatDateTimeBr, formatElapsedSince, formatItem150, formatItem170, formatPhoneBr, formatPriceBrl, nvl, removeDigits, removeNonDigits, removeTextOnly, setImmerField, shortName };
+//# sourceMappingURL=chunk-CLIQE6QC.mjs.map
+//# sourceMappingURL=chunk-CLIQE6QC.mjs.map

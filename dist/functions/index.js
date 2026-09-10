@@ -2,6 +2,11 @@
 
 var tailwindMerge = require('tailwind-merge');
 var clsx = require('clsx');
+var dayjs = require('dayjs');
+
+function _interopDefault (e) { return e && e.__esModule ? e : { default: e }; }
+
+var dayjs__default = /*#__PURE__*/_interopDefault(dayjs);
 
 // src/functions/cn/cn.ts
 function cn(...values) {
@@ -122,9 +127,29 @@ function formatElapsedSince(isoDate, now = Date.now()) {
   const seconds = totalSeconds % 60;
   return `${days} ${padTime(hours)}:${padTime(minutes)}:${padTime(seconds)}`;
 }
+function toValidDayjs(value) {
+  if (value === void 0 || value === null || value === "") return null;
+  const parsed = dayjs__default.default(value);
+  if (!parsed.isValid()) return null;
+  return parsed;
+}
+function formatDateBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY");
+}
+
+// src/functions/format-date-time-br/format-date-time-br.ts
+function formatDateTimeBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY HH:mm:ss");
+}
 
 exports.cn = cn;
 exports.formatCpfCnpj = formatCpfCnpj;
+exports.formatDateBr = formatDateBr;
+exports.formatDateTimeBr = formatDateTimeBr;
 exports.formatElapsedSince = formatElapsedSince;
 exports.formatItem150 = formatItem150;
 exports.formatItem170 = formatItem170;

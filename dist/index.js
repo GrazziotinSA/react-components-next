@@ -2,6 +2,7 @@
 
 var tailwindMerge = require('tailwind-merge');
 var clsx = require('clsx');
+var dayjs = require('dayjs');
 var material = require('@mui/material');
 var core = require('@mantine/core');
 var jsxRuntime = require('react/jsx-runtime');
@@ -40,6 +41,7 @@ function _interopNamespace(e) {
   return Object.freeze(n);
 }
 
+var dayjs__default = /*#__PURE__*/_interopDefault(dayjs);
 var DialogMui__default = /*#__PURE__*/_interopDefault(DialogMui);
 var DialogTitle__default = /*#__PURE__*/_interopDefault(DialogTitle);
 var DialogActions__default = /*#__PURE__*/_interopDefault(DialogActions);
@@ -221,6 +223,24 @@ function formatElapsedSince(isoDate, now = Date.now()) {
   const minutes = Math.floor(totalSeconds % 3600 / 60);
   const seconds = totalSeconds % 60;
   return `${days} ${padTime(hours)}:${padTime(minutes)}:${padTime(seconds)}`;
+}
+function toValidDayjs(value) {
+  if (value === void 0 || value === null || value === "") return null;
+  const parsed = dayjs__default.default(value);
+  if (!parsed.isValid()) return null;
+  return parsed;
+}
+function formatDateBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY");
+}
+
+// src/functions/format-date-time-br/format-date-time-br.ts
+function formatDateTimeBr(value) {
+  const date = toValidDayjs(value);
+  if (!date) return "";
+  return date.format("DD/MM/YYYY HH:mm:ss");
 }
 function Card({
   margin,
@@ -2110,6 +2130,8 @@ exports.Tabs = Tabs;
 exports.cn = cn;
 exports.filterInputSelect = filterInputSelect;
 exports.formatCpfCnpj = formatCpfCnpj;
+exports.formatDateBr = formatDateBr;
+exports.formatDateTimeBr = formatDateTimeBr;
 exports.formatElapsedSince = formatElapsedSince;
 exports.formatItem150 = formatItem150;
 exports.formatItem170 = formatItem170;
