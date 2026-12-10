@@ -81,6 +81,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 | `InputSelect`    | Select com grid de opções                                       |
 | `Filter`         | Drawer de filtros com campos configuráveis                      |
 | `ButtonQuantity` | Controle de quantidade (− / input / +)                          |
+| `ButtonFloat`    | Botão circular com ícone, tooltip e variante gradient           |
 | `Drawer`         | Bottom/side sheet composto (Base UI), com `floating` ou snap    |
 
 No iOS Safari, o overlay do `Drawer` exige no CSS global do app:
@@ -233,6 +234,27 @@ const [value, setValue] = useState(0);
   <Tab label="Geral" />
   <Tab label="Detalhes" />
 </Tabs>;
+```
+
+### ButtonFloat
+
+```tsx
+import { ButtonFloat } from "@grazziotin/react-components-next/ui";
+import { LuFilter } from "react-icons/lu";
+
+<ButtonFloat
+  label="Filtros"
+  icon={<LuFilter size={16} />}
+  onClick={() => setFiltrosAbertos(true)}
+/>;
+
+<ButtonFloat
+  floating
+  label="Filtros"
+  icon={<LuFilter size={16} />}
+  loading={carregando}
+  onClick={() => setFiltrosAbertos(true)}
+/>;
 ```
 
 ### ButtonQuantity

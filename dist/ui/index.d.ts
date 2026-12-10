@@ -1,13 +1,14 @@
 import * as _mui_material from '@mui/material';
 import { CSSProperties, Breakpoint, TabProps as TabProps$1, TabsProps as TabsProps$1, TextFieldProps, AutocompleteProps, AutocompleteChangeReason, AutocompleteChangeDetails } from '@mui/material';
 import * as react from 'react';
-import react__default, { ComponentPropsWithoutRef, Dispatch, SetStateAction, SubmitEventHandler, ReactElement, ComponentProps } from 'react';
+import react__default, { ComponentPropsWithoutRef, Dispatch, SetStateAction, SubmitEventHandler, ReactElement, ReactNode, ComponentProps } from 'react';
 import { DialogProps as DialogProps$1 } from '@mui/material/Dialog';
 import * as react_jsx_runtime from 'react/jsx-runtime';
 import { DataGridProps } from '@mui/x-data-grid';
 import * as _emotion_styled from '@emotion/styled';
 import * as _mui_system from '@mui/system';
 import * as _mui_material_OverridableComponent from '@mui/material/OverridableComponent';
+import { FloatingPosition } from '@mantine/core';
 import { Drawer as Drawer$1 } from '@base-ui/react/drawer';
 
 /**
@@ -716,6 +717,87 @@ interface ButtonQuantityProps {
  */
 declare function ButtonQuantity({ quantity, minValue, maxValue, step, disabled, model, size, radius, height, buttonWidth, inputWidth, className, decreaseIcon, increaseIcon, color, sectionBg, decreaseLabel, increaseLabel, stopPropagation, name, id, onDecrease, onIncrease, onChangeQuantity, }: Readonly<ButtonQuantityProps>): react_jsx_runtime.JSX.Element;
 
+/** Gradiente do botão no formato aceito pelo Mantine `Button`. */
+interface ButtonFloatGradient {
+    from: string;
+    to: string;
+    deg?: number;
+}
+/**
+ * Propriedades do componente {@link ButtonFloat}.
+ * Botão circular com ícone, tooltip e variante gradient.
+ */
+interface ButtonFloatProps {
+    /** Texto do tooltip e `aria-label` do botão. */
+    readonly label: string;
+    /** Ícone exibido no centro do botão. */
+    readonly icon: ReactNode;
+    /**
+     * Exibe o indicador de carregamento do Mantine.
+     * @default false
+     */
+    readonly loading?: boolean;
+    /** Callback de clique. */
+    readonly onClick?: () => void;
+    /**
+     * Gradiente do botão.
+     * @default { from: "cyan", to: "#00B2A6", deg: 90 }
+     */
+    readonly gradient?: ButtonFloatGradient;
+    /** Desabilita o botão. */
+    readonly disabled?: boolean;
+    /** Classes CSS extras no botão. */
+    readonly className?: string;
+    /**
+     * Largura e altura do botão (px).
+     * @default 40
+     */
+    readonly size?: number;
+    /**
+     * Posição do tooltip.
+     * @default "left"
+     */
+    readonly tooltipPosition?: FloatingPosition;
+    /**
+     * Fixa o botão no canto inferior direito da viewport
+     * (`right-6`, `bottom-6`, `z-50`).
+     * @default false
+     */
+    readonly floating?: boolean;
+}
+
+/**
+ * Botão circular com ícone, tooltip e variante gradient.
+ *
+ * Usado como ação compacta (por exemplo, abrir filtros). O `label` vira
+ * tooltip e `aria-label`. Com `floating`, o botão fica fixo no canto
+ * inferior direito da viewport.
+ *
+ * @param props - Propriedades do componente. Detalhes em {@link ButtonFloatProps}.
+ *
+ * @example
+ * ```tsx
+ * <ButtonFloat label="Filtros" icon={<LuFilter size={16} />} onClick={abrir} />
+ * ```
+ *
+ * @example
+ * ```tsx
+ * <ButtonFloat
+ *   floating
+ *   label="Filtros"
+ *   icon={<LuFilter size={16} />}
+ *   onClick={abrir}
+ * />
+ * ```
+ */
+declare function ButtonFloat({ icon, label, loading, onClick, gradient, disabled, className, size, tooltipPosition, floating, }: Readonly<ButtonFloatProps>): react_jsx_runtime.JSX.Element;
+
+/**
+ * Gradiente padrão do ButtonFloat.
+ * Equivale ao gradient usado nas telas da Grazziotin.
+ */
+declare const DEFAULT_BUTTON_FLOAT_GRADIENT: ButtonFloatGradient;
+
 /**
  * Raio dos cantos do drawer flutuante.
  * Tokens Tailwind (`sm` … `5xl`, `full`) ou valor CSS (`16`, `"16px"`, `"1.5rem"`).
@@ -940,4 +1022,4 @@ declare function DrawerTitle({ className, ...props }: Readonly<DrawerTitleProps>
  */
 declare function DrawerDescription({ className, ...props }: Readonly<DrawerDescriptionProps>): react_jsx_runtime.JSX.Element;
 
-export { ButtonQuantity, type ButtonQuantityModel, type ButtonQuantityProps, type ButtonQuantitySize, Card, type CardClassName, type CardProps, DataTable, type DataTableProps, Dialog, type DialogProps, Drawer, DrawerClose, type DrawerCloseProps, DrawerContent, type DrawerContentProps, DrawerDescription, type DrawerDescriptionProps, DrawerFooter, type DrawerFooterProps, DrawerHeader, type DrawerHeaderProps, DrawerOverlay, type DrawerOverlayBlur, type DrawerOverlayProps, DrawerPortal, type DrawerPortalProps, type DrawerProps, type DrawerRounded, DrawerSwipeHandle, type DrawerSwipeHandleProps, DrawerTitle, type DrawerTitleProps, DrawerTrigger, type DrawerTriggerProps, Filter, type FilterCardProps, type FilterDrawerField, type FilterDrawerProps, type FilterInputProps, type FilterInputSelectField, type FilterInputSelectItem, type FilterInputSelectProps, type FilterProps, Input, type InputProps, InputSelect, type InputSelectGridProps, type InputSelectProps, type InputType, Tab, type TabColorProps, type TabProps, Tabs, type TabsProps, filterInputSelect };
+export { ButtonFloat, type ButtonFloatGradient, type ButtonFloatProps, ButtonQuantity, type ButtonQuantityModel, type ButtonQuantityProps, type ButtonQuantitySize, Card, type CardClassName, type CardProps, DEFAULT_BUTTON_FLOAT_GRADIENT, DataTable, type DataTableProps, Dialog, type DialogProps, Drawer, DrawerClose, type DrawerCloseProps, DrawerContent, type DrawerContentProps, DrawerDescription, type DrawerDescriptionProps, DrawerFooter, type DrawerFooterProps, DrawerHeader, type DrawerHeaderProps, DrawerOverlay, type DrawerOverlayBlur, type DrawerOverlayProps, DrawerPortal, type DrawerPortalProps, type DrawerProps, type DrawerRounded, DrawerSwipeHandle, type DrawerSwipeHandleProps, DrawerTitle, type DrawerTitleProps, DrawerTrigger, type DrawerTriggerProps, Filter, type FilterCardProps, type FilterDrawerField, type FilterDrawerProps, type FilterInputProps, type FilterInputSelectField, type FilterInputSelectItem, type FilterInputSelectProps, type FilterProps, Input, type InputProps, InputSelect, type InputSelectGridProps, type InputSelectProps, type InputType, Tab, type TabColorProps, type TabProps, Tabs, type TabsProps, filterInputSelect };

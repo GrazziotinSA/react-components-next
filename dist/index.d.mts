@@ -1,4 +1,4 @@
-export { ButtonQuantity, ButtonQuantityModel, ButtonQuantityProps, ButtonQuantitySize, Card, CardClassName, CardProps, DataTable, DataTableProps, Dialog, DialogProps, Drawer, DrawerClose, DrawerCloseProps, DrawerContent, DrawerContentProps, DrawerDescription, DrawerDescriptionProps, DrawerFooter, DrawerFooterProps, DrawerHeader, DrawerHeaderProps, DrawerOverlay, DrawerOverlayBlur, DrawerOverlayProps, DrawerPortal, DrawerPortalProps, DrawerProps, DrawerRounded, DrawerSwipeHandle, DrawerSwipeHandleProps, DrawerTitle, DrawerTitleProps, DrawerTrigger, DrawerTriggerProps, Filter, FilterCardProps, FilterDrawerField, FilterDrawerProps, FilterInputProps, FilterInputSelectField, FilterInputSelectItem, FilterInputSelectProps, FilterProps, Input, InputProps, InputSelect, InputSelectGridProps, InputSelectProps, InputType, Tab, TabColorProps, TabProps, Tabs, TabsProps, filterInputSelect } from './ui/index.mjs';
+export { ButtonFloat, ButtonFloatGradient, ButtonFloatProps, ButtonQuantity, ButtonQuantityModel, ButtonQuantityProps, ButtonQuantitySize, Card, CardClassName, CardProps, DEFAULT_BUTTON_FLOAT_GRADIENT, DataTable, DataTableProps, Dialog, DialogProps, Drawer, DrawerClose, DrawerCloseProps, DrawerContent, DrawerContentProps, DrawerDescription, DrawerDescriptionProps, DrawerFooter, DrawerFooterProps, DrawerHeader, DrawerHeaderProps, DrawerOverlay, DrawerOverlayBlur, DrawerOverlayProps, DrawerPortal, DrawerPortalProps, DrawerProps, DrawerRounded, DrawerSwipeHandle, DrawerSwipeHandleProps, DrawerTitle, DrawerTitleProps, DrawerTrigger, DrawerTriggerProps, Filter, FilterCardProps, FilterDrawerField, FilterDrawerProps, FilterInputProps, FilterInputSelectField, FilterInputSelectItem, FilterInputSelectProps, FilterProps, Input, InputProps, InputSelect, InputSelectGridProps, InputSelectProps, InputType, Tab, TabColorProps, TabProps, Tabs, TabsProps, filterInputSelect } from './ui/index.mjs';
 export { FormatDateBrRequest, FormatDateTimeBrRequest, SetImmerFieldExampleState, SetImmerFieldParams, cn, formatCpfCnpj, formatDateBr, formatDateTimeBr, formatElapsedSince, formatItem150, formatItem170, formatPhoneBr, formatPriceBrl, nvl, removeDigits, removeNonDigits, removeTextOnly, setImmerField, shortName } from './functions/index.mjs';
 export { ClassValue } from 'clsx';
 export { Say, SayCallOptions, SayFeedbackType, SayNotifyHandler, SayNotifyOptions, SayProps, UseSayOptions, UseSayReturn, useSay } from './accessibility/index.mjs';
@@ -12,6 +12,7 @@ import '@mui/x-data-grid';
 import '@emotion/styled';
 import '@mui/system';
 import '@mui/material/OverridableComponent';
+import '@mantine/core';
 import '@base-ui/react/drawer';
 import 'use-immer';
 import '@tanstack/react-query';

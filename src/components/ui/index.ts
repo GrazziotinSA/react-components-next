@@ -33,6 +33,12 @@ export type {
   ButtonQuantityModel,
   ButtonQuantitySize,
 } from "./button-quantity/utils/constants";
+export { default as ButtonFloat } from "./button-float";
+export type {
+  ButtonFloatGradient,
+  ButtonFloatProps,
+} from "./button-float/utils/interface";
+export { DEFAULT_BUTTON_FLOAT_GRADIENT } from "./button-float/utils/constants";
 export {
   Drawer,
   DrawerClose,
