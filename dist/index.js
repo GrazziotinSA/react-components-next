@@ -564,10 +564,16 @@ var tableSx = {
     "& svg": { color: "#FFFFFF" }
   },
   "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root, & .MuiDataGrid-menuIconButton": {
-    color: "#FFFFFF"
+    color: "#FFFFFF",
+    backgroundColor: "transparent !important",
+    "& .MuiTouchRipple-root": { display: "none" }
   },
-  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root:hover, & .MuiDataGrid-menuIconButton:hover": { backgroundColor: "transparent" },
-  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root.Mui-focusVisible, & .MuiDataGrid-menuIconButton.Mui-focusVisible": { backgroundColor: "transparent" },
+  "& .MuiDataGrid-columnHeader .MuiDataGrid-sortButton, & .MuiDataGrid-columnHeader .MuiIconButton-root": {
+    backgroundColor: "transparent !important",
+    "& .MuiTouchRipple-root": { display: "none" }
+  },
+  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root:hover, & .MuiDataGrid-menuIconButton:hover": { backgroundColor: "transparent !important" },
+  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root.Mui-focusVisible, & .MuiDataGrid-menuIconButton.Mui-focusVisible": { backgroundColor: "transparent !important" },
   "& .MuiDataGrid-columnHeaders": {
     background: "linear-gradient(to right, #00B2A6 0%, #0AAEB2 100%)"
   },
@@ -579,17 +585,19 @@ var tableSx = {
   },
   "& .MuiDataGrid-columnHeader:hover": { backgroundColor: "transparent" },
   "& .MuiDataGrid-columnHeader:hover .MuiIconButton-root": {
-    backgroundColor: "transparent"
+    backgroundColor: "transparent !important"
   },
   "& .MuiDataGrid-columnHeader:focus-within": {
     backgroundColor: "transparent"
   },
   "& .MuiDataGrid-columnHeader--sorted": { backgroundColor: "transparent" },
   "& .MuiDataGrid-columnHeader--sorted .MuiIconButton-root": {
-    backgroundColor: "transparent"
+    backgroundColor: "transparent !important"
   },
   "& .MuiDataGrid-sortIcon": { color: "#FFFFFF" },
-  "& .MuiDataGrid-sortIcon:hover": { backgroundColor: "transparent" },
+  "& .MuiDataGrid-sortIcon:hover": {
+    backgroundColor: "transparent !important"
+  },
   "& .MuiDataGrid-columnHeaderTitle": { fontWeight: "500", color: "#FFFFFF" }
 };
 var createChange = (item, applyValue) => (index) => ({ target }) => {

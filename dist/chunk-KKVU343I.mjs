@@ -363,10 +363,16 @@ var tableSx = {
     "& svg": { color: "#FFFFFF" }
   },
   "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root, & .MuiDataGrid-menuIconButton": {
-    color: "#FFFFFF"
+    color: "#FFFFFF",
+    backgroundColor: "transparent !important",
+    "& .MuiTouchRipple-root": { display: "none" }
   },
-  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root:hover, & .MuiDataGrid-menuIconButton:hover": { backgroundColor: "transparent" },
-  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root.Mui-focusVisible, & .MuiDataGrid-menuIconButton.Mui-focusVisible": { backgroundColor: "transparent" },
+  "& .MuiDataGrid-columnHeader .MuiDataGrid-sortButton, & .MuiDataGrid-columnHeader .MuiIconButton-root": {
+    backgroundColor: "transparent !important",
+    "& .MuiTouchRipple-root": { display: "none" }
+  },
+  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root:hover, & .MuiDataGrid-menuIconButton:hover": { backgroundColor: "transparent !important" },
+  "& .MuiDataGrid-iconButtonContainer .MuiIconButton-root.Mui-focusVisible, & .MuiDataGrid-menuIconButton.Mui-focusVisible": { backgroundColor: "transparent !important" },
   "& .MuiDataGrid-columnHeaders": {
     background: "linear-gradient(to right, #00B2A6 0%, #0AAEB2 100%)"
   },
@@ -378,17 +384,19 @@ var tableSx = {
   },
   "& .MuiDataGrid-columnHeader:hover": { backgroundColor: "transparent" },
   "& .MuiDataGrid-columnHeader:hover .MuiIconButton-root": {
-    backgroundColor: "transparent"
+    backgroundColor: "transparent !important"
   },
   "& .MuiDataGrid-columnHeader:focus-within": {
     backgroundColor: "transparent"
   },
   "& .MuiDataGrid-columnHeader--sorted": { backgroundColor: "transparent" },
   "& .MuiDataGrid-columnHeader--sorted .MuiIconButton-root": {
-    backgroundColor: "transparent"
+    backgroundColor: "transparent !important"
   },
   "& .MuiDataGrid-sortIcon": { color: "#FFFFFF" },
-  "& .MuiDataGrid-sortIcon:hover": { backgroundColor: "transparent" },
+  "& .MuiDataGrid-sortIcon:hover": {
+    backgroundColor: "transparent !important"
+  },
   "& .MuiDataGrid-columnHeaderTitle": { fontWeight: "500", color: "#FFFFFF" }
 };
 var createChange = (item, applyValue) => (index) => ({ target }) => {
@@ -1773,5 +1781,5 @@ function DrawerDescription(_a) {
 }
 
 export { DEFAULT_BUTTON_FLOAT_GRADIENT, Drawer2 as Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerOverlay, DrawerPortal, DrawerSwipeHandle, DrawerTitle, DrawerTrigger, Tab, Tabs, button_float_default, button_quantity_default, card_default, data_table_default, dialog_default, filterInputSelect, filter_default2 as filter_default, input_default, input_select_default };
-//# sourceMappingURL=chunk-VWFSW3TI.mjs.map
-//# sourceMappingURL=chunk-VWFSW3TI.mjs.map
+//# sourceMappingURL=chunk-KKVU343I.mjs.map
+//# sourceMappingURL=chunk-KKVU343I.mjs.map
